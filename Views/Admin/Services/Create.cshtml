@@ -1,25 +1,33 @@
+@model EAGymMvcFrontend.Models.Service
+
 @{
     ViewData["Title"] = "Hizmet Ekle";
 }
 
 <h2 class="fw-bold mb-4">➕ Yeni Hizmet Ekle</h2>
 
-<form>
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<form asp-controller="AdminServices"
+      asp-action="Create"
+      method="post">
+    @Html.AntiForgeryToken()
+
     <div class="mb-3">
         <label class="form-label">Hizmet Adı</label>
-        <input class="form-control" placeholder="Fitness, Yoga, Pilates" required>
+        <input asp-for="Name" class="form-control" placeholder="Fitness, Yoga, Pilates" required />
     </div>
 
     <div class="mb-3">
         <label class="form-label">Süre (dakika)</label>
-        <input type="number" class="form-control" placeholder="60" required>
+        <input asp-for="DurationMinutes" type="number" class="form-control" placeholder="60" required />
     </div>
 
     <div class="mb-3">
         <label class="form-label">Ücret (₺)</label>
-        <input type="number" class="form-control" placeholder="250" required>
+        <input asp-for="Price" type="number" class="form-control" placeholder="250" required />
     </div>
 
-    <button type="button" class="btn btn-success">Kaydet</button>
+    <button type="submit" class="btn btn-success">Kaydet</button>
     <a href="/Admin/Services" class="btn btn-secondary">İptal</a>
 </form>
