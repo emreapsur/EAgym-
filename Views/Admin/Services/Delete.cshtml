@@ -1,3 +1,5 @@
+@model EAGymMvcFrontend.Models.Service
+
 @{
     ViewData["Title"] = "Hizmet Sil";
 }
@@ -5,10 +7,16 @@
 <h2 class="fw-bold text-danger mb-3">⚠️ Hizmet Sil</h2>
 
 <div class="alert alert-danger">
-    <strong>Fitness</strong> hizmetini silmek istediğine emin misin?
+    <strong>@Model.Name</strong> hizmetini silmek istediğine emin misin?
 </div>
 
-<form>
-    <button type="button" class="btn btn-danger">Evet, Sil</button>
+<form asp-controller="AdminServices"
+      asp-action="DeleteConfirmed"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
     <a href="/Admin/Services" class="btn btn-secondary">Vazgeç</a>
 </form>

@@ -28,6 +28,8 @@ namespace EAGymMvcFrontend.Models
         public decimal Price { get; set; } = 0;
 
         public AppointmentStatus Status { get; set; } = AppointmentStatus.Pending;
+        public string? RejectionReason { get; set; }
+        public string? RejectionNote { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
