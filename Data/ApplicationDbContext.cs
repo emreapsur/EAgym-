@@ -12,4 +12,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     }
 
     public DbSet<Appointment> Appointments { get; set; } = default!;
+    public DbSet<Service> Services { get; set; } = default!;
+    public DbSet<TrainerAvailability> TrainerAvailabilities => Set<TrainerAvailability>();
+
+
 }
