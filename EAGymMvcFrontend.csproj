@@ -17,4 +17,11 @@
     </PackageReference>
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.0" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\NewFolder1\" />
+    <Folder Include="Models\NewFolder2\" />
+    <Folder Include="Models\NewFolder4\" />
+    <Folder Include="Models\NewFolder\" />
+  </ItemGroup>
 </Project>
