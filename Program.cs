@@ -1,12 +1,11 @@
 using EAGymMvcFrontend.Data;
 using EAGymMvcFrontend.Models;
+using EAGymMvcFrontend.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using EAGymMvcFrontend.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IAiRecommendationService, OpenAiRecommendationService>();
 
@@ -38,12 +37,17 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 
-// Seed Roles + Admin
+// Seed: Roles + Admin + Services
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
+    // DB migrate
+    await db.Database.MigrateAsync();
+
+    // Roles
     string[] roles = { "Admin", "Member", "Trainer" };
     foreach (var r in roles)
     {
@@ -51,7 +55,8 @@ using (var scope = app.Services.CreateScope())
             await roleManager.CreateAsync(new IdentityRole(r));
     }
 
-    var adminEmail = "ogrencinumarasi@sakarya.edu.tr";
+    // Admin user
+    var adminEmail = "b241210302@sakarya.edu.tr";
     var adminUser = await userManager.FindByEmailAsync(adminEmail);
 
     if (adminUser == null)
@@ -71,9 +76,19 @@ using (var scope = app.Services.CreateScope())
     }
     else
     {
-        // Ensure role in case DB existed before
         if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
             await userManager.AddToRoleAsync(adminUser, "Admin");
+    }
+
+    // Services (demo baþlangýç verisi)
+    if (!await db.Services.AnyAsync())
+    {
+        db.Services.AddRange(
+            new Service { Name = "Fitness", DurationMinutes = 60, Price = 250 },
+            new Service { Name = "Yoga", DurationMinutes = 50, Price = 220 }
+        );
+
+        await db.SaveChangesAsync();
     }
 }
 
