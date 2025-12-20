@@ -1,49 +1,36 @@
+@model IReadOnlyList<EAGymMvcFrontend.Models.ApplicationUser>
+
 @{
     ViewData["Title"] = "Antrenör Yönetimi";
 }
 
-<h2 class="fw-bold mb-4">🧑‍🏫 Antrenör Yönetimi</h2>
+<h2 class="fw-bold mb-3">🏋️‍♂️ Antrenör Yönetimi</h2>
 
-<a class="btn btn-primary mb-3" href="/Admin/Trainers/Create">+ Yeni Antrenör Ekle</a>
-
-<table class="table table-dark table-hover align-middle">
-    <thead>
-        <tr>
-            <th>Ad Soyad</th>
-            <th>Uzmanlık</th>
-            <th>Hizmet Türleri</th>
-            <th>Müsaitlik</th>
-            <th class="text-end"></th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Ahmet Kaya</td>
-            <td>Kas Geliştirme</td>
-            <td>
-                <span class="badge rounded-pill text-bg-primary">Fitness</span>
-                <span class="badge rounded-pill text-bg-info">Fonksiyonel</span>
-            </td>
-            <td>Pzt-Çrş-Cuma 18:00–22:00</td>
-            <td class="text-end">
-                <a class="btn btn-sm btn-warning" href="/Admin/Trainers/Edit/1">Düzenle</a>
-                <a class="btn btn-sm btn-danger" href="/Admin/Trainers/Delete/1">Sil</a>
-            </td>
-        </tr>
-        <tr>
-            <td>Zeynep A.</td>
-            <td>Pilates</td>
-            <td>
-                <span class="badge rounded-pill text-bg-success">Pilates</span>
-                <span class="badge rounded-pill text-bg-secondary">Esneklik</span>
-            </td>
-            <td>Salı-Perşembe 10:00–14:00</td>
-            <td class="text-end">
-                <a class="btn btn-sm btn-warning" href="/Admin/Trainers/Edit/2">Düzenle</a>
-                <a class="btn btn-sm btn-danger" href="/Admin/Trainers/Delete/2">Sil</a>
-            </td>
-        </tr>
-    </tbody>
-</table>
-
-<div class="text-white-50 small">Not: Bu ekran frontend demo. Sonra EF Core ile veri bağlanacak.</div>
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">Trainer rolünde kullanıcı bulunamadı.</div>
+}
+else
+{
+    <table class="table table-dark table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Ad Soyad</th>
+                <th style="width:220px;">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Email</td>
+                    <td>@(t.FullName ?? "-")</td>
+                    <td>
+                        <a class="btn btn-danger btn-sm" href="/Admin/Trainers/Delete/@t.Id">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
