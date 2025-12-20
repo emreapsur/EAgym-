@@ -1,32 +1,48 @@
-using System.Diagnostics;
-using EAgym.Models;
+using EAGymMvcFrontend.Data;
+using EAGymMvcFrontend.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-namespace EAgym.Controllers
+namespace EAGymMvcFrontend.Controllers;
+
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    private readonly ApplicationDbContext _db;
+
+    public HomeController(ApplicationDbContext db)
     {
-        private readonly ILogger<HomeController> _logger;
+        _db = db;
+    }
 
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
+    public IActionResult Index() => View();
 
-        public IActionResult Index()
-        {
-            return View();
-        }
+    public IActionResult Services() => View();
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+    // /Home/Trainers -> sadece gerçek Trainer rolündeki kullanıcılar
+    [HttpGet]
+    public async Task<IActionResult> Trainers()
+    {
+        // Trainer rolünü bul
+        var trainerRoleId = await _db.Roles
+            .Where(r => r.NormalizedName == "TRAINER")
+            .Select(r => r.Id)
+            .FirstOrDefaultAsync();
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        if (string.IsNullOrWhiteSpace(trainerRoleId))
+            return View(new List<ApplicationUser>());
+
+        // Trainer rolündeki kullanıcıların id'leri
+        var trainerIds = await _db.UserRoles
+            .Where(ur => ur.RoleId == trainerRoleId)
+            .Select(ur => ur.UserId)
+            .ToListAsync();
+
+        // Kullanıcı kayıtları
+        var trainers = await _db.Users
+            .Where(u => trainerIds.Contains(u.Id))
+            .OrderBy(u => u.FullName)
+            .ToListAsync();
+
+        return View(trainers); // Views/Home/Trainers.cshtml -> @model List<ApplicationUser>
     }
 }

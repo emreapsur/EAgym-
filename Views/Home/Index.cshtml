@@ -1,8 +1,42 @@
-﻿@{
-    ViewData["Title"] = "EAgym - Spor Salonu Yönetim Sistemi";
+@{
+  ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center mt-5">
-    <h1 class="display-4">EAgym</h1>
-    <p>ASP.NET Core MVC ile geliştirilmiş spor salonu yönetim ve randevu sistemi.</p>
+<div class="glass p-4 p-lg-5">
+  <h1 class="fw-bold mb-2">EAGYM Fitness Center</h1>
+  <p class="text-white-50 mb-4">Randevu al, antrenörünü seç, hedeflerine daha hızlı ulaş.</p>
+
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary px-4" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+    <a class="btn btn-outline-light px-4" asp-controller="Account" asp-action="Register">Üye Ol</a>
+    <a class="btn btn-outline-light px-4" asp-controller="Admin" asp-action="Login">Admin Panel</a>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-md-4">
+    <div class="cardx p-4">
+      <h5 class="fw-semibold">Hizmetler</h5>
+      <div class="text-white-50">Fitness, Yoga, Pilates, Fonksiyonel…</div>
+      <a class="d-inline-block mt-2" asp-controller="Home" asp-action="Services">Listeyi gör →</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="cardx p-4">
+      <h5 class="fw-semibold">Antrenörler</h5>
+      <div class="text-white-50">Uzmanlık alanına göre eğitmen seç.</div>
+      <a class="d-inline-block mt-2" asp-controller="Home" asp-action="Trainers">Listeyi gör →</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="cardx p-4">
+      <h5 class="fw-semibold">AI Öneri</h5>
+      <div class="text-white-50">Boy/kilo/hedef ile program önerisi (UI hazır).</div>
+
+      <!-- ✅ Diğer kartlarla aynı tasarım -->
+      <a class="d-inline-block mt-2" href="/Member/AI">Listeyi gör →</a>
+    </div>
+  </div>
 </div>

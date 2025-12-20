@@ -1,0 +1,46 @@
+@model List<EAGymMvcFrontend.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Antrenörler";
+}
+
+<h3 class="fw-bold mb-3">💪 Antrenörler</h3>
+<p class="text-white-50">Sisteme kayıtlı gerçek antrenörler listelenir.</p>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-secondary">
+        Henüz kayıtlı antrenör bulunamadı.
+        <br />
+        <small>Not: Bir kullanıcıyı “Trainer” rolü ile kayıt edince burada görünür.</small>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var t in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <div class="rounded-circle bg-primary" style="width:10px;height:10px;"></div>
+                            <h5 class="mb-0 fw-semibold">@(!string.IsNullOrWhiteSpace(t.FullName) ? t.FullName : t.Email)</h5>
+                        </div>
+
+                        <div class="text-white-50 small mb-2">@t.Email</div>
+
+                        @* İstersen ileride uzmanlık alanı alanı eklersin *@
+                        <div class="text-white-50 small">
+                            Uzmanlık: (yakında)
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-secondary d-flex gap-2">
+                        <a class="btn btn-outline-light btn-sm" href="/Home/TrainerProfile?email=@t.Email">Profil</a>
+                        <a class="btn btn-primary btn-sm" href="/Member/Appointments/Create">Randevu Al</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

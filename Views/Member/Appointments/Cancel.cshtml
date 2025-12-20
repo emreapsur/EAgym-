@@ -1,0 +1,25 @@
+@model EAGymMvcFrontend.Models.Appointment
+@{
+    ViewData["Title"] = "Randevu İptal";
+}
+
+<h3 class="fw-bold mb-3">❌ Randevu İptal</h3>
+
+<div class="card bg-dark text-white border-secondary">
+  <div class="card-body">
+    <p class="mb-3">Bu randevuyu iptal etmek istediğine emin misin?</p>
+
+    <ul class="mb-4">
+      <li><b>Hizmet:</b> @Model.ServiceName</li>
+      <li><b>Tarih:</b> @Model.StartAt.ToString("dd.MM.yyyy HH:mm")</li>
+      <li><b>Süre:</b> @Model.DurationMinutes dk</li>
+      <li><b>Durum:</b> @Model.Status</li>
+    </ul>
+
+    <form method="post" action="/Member/Appointments/Cancel/@Model.Id">
+      @Html.AntiForgeryToken()
+      <button type="submit" class="btn btn-danger">Evet, iptal et</button>
+      <a class="btn btn-secondary" href="/Member/Appointments">Vazgeç</a>
+    </form>
+  </div>
+</div>

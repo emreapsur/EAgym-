@@ -1,0 +1,13 @@
+@{
+  ViewData["Title"] = "Üye Paneli";
+}
+<div class="glass p-4 p-lg-5">
+  <h2 class="fw-bold mb-2">Üye Paneli</h2>
+  <p class="text-white-50 mb-3">Randevu işlemleri ve AI öneri modülü buradan yönetilir (frontend demo).</p>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary px-4" href="/Member/Appointments">Randevularım</a>
+    <a class="btn btn-outline-light px-4" href="/Member/Appointments/Create">Randevu Al</a>
+    <a class="btn btn-outline-light px-4" href="/Member/AI">AI Öneri</a>
+    <a class="btn btn-outline-light px-4 ms-auto" asp-controller="Account" asp-action="Login">Çıkış (demo)</a>
+  </div>
+</div>

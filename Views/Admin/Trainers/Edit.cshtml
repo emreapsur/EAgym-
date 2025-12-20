@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Antrenör Düzenle";
+}
+
+<h2 class="fw-bold mb-4">✏️ Antrenör Düzenle</h2>
+
+<form>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Ad Soyad</label>
+            <input class="form-control" value="Ahmet Kaya" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Uzmanlık Alanı</label>
+            <input class="form-control" value="Kas Geliştirme" required>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Verebildiği Hizmet Türleri</label>
+            <select class="form-select" multiple>
+                <option selected>Fitness</option>
+                <option>Yoga</option>
+                <option>Pilates</option>
+                <option selected>Fonksiyonel</option>
+                <option>CrossFit</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Çalışma Günü</label>
+            <select class="form-select">
+                <option selected>Pazartesi</option><option>Salı</option><option>Çarşamba</option>
+                <option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Başlangıç</label>
+            <input type="time" class="form-control" value="18:00">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Bitiş</label>
+            <input type="time" class="form-control" value="22:00">
+        </div>
+
+        <div class="col-12">
+            <button type="button" class="btn btn-warning">Güncelle</button>
+            <a class="btn btn-secondary" href="/Admin/Trainers">Geri</a>
+        </div>
+    </div>
+</form>

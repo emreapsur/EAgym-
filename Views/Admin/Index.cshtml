@@ -1,0 +1,34 @@
+@{
+  ViewData["Title"] = "Admin Panel";
+}
+<div class="glass p-4 p-lg-5">
+  <h2 class="fw-bold mb-2">Admin Panel</h2>
+  <p class="text-white-50 mb-4">CRUD ekranları ve randevu yönetimi (frontend demo).</p>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <a class="text-decoration-none" href="/Admin/Services">
+        <div class="cardx p-4 h-100">
+          <div class="fw-semibold">Hizmetler (CRUD)</div>
+          <div class="text-white-50 small">Liste / Ekle / Güncelle / Sil</div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="text-decoration-none" href="/Admin/Trainers">
+        <div class="cardx p-4 h-100">
+          <div class="fw-semibold">Antrenörler (CRUD)</div>
+          <div class="text-white-50 small">Uzmanlık / Hizmet türleri</div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="text-decoration-none" href="/Admin/Appointments">
+        <div class="cardx p-4 h-100">
+          <div class="fw-semibold">Randevu Yönetimi</div>
+          <div class="text-white-50 small">Bekleyenleri gör / onayla / reddet</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

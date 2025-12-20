@@ -1,0 +1,305 @@
+@{
+    ViewData["Title"] = "AI Öneri";
+}
+
+<h2 class="fw-bold mb-4">🤖 AI Öneri</h2>
+
+<div class="row g-3">
+    <!-- FORM -->
+    <div class="col-lg-6">
+        <div class="card bg-dark text-white border-secondary">
+            <div class="card-body">
+                <h5 class="fw-semibold mb-3">Bilgilerini Gir</h5>
+
+                <form id="aiForm" class="row g-3">
+                    @Html.AntiForgeryToken()
+
+                    <div class="col-md-6">
+                        <label class="form-label">Boy (cm)</label>
+                        <input id="heightCm" type="number" class="form-control" placeholder="Örn: 178" min="120" max="230" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Kilo (kg)</label>
+                        <input id="weightKg" type="number" class="form-control" placeholder="Örn: 76" min="35" max="250" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Hedef</label>
+                        <select id="goal" class="form-select" required>
+                            <option selected disabled value="">Seçiniz</option>
+                            <option>Kilo verme</option>
+                            <option>Kas kazanımı</option>
+                            <option>Fit görünüm / form koruma</option>
+                            <option>Esneklik & mobilite</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Seviye</label>
+                        <select id="level" class="form-select">
+                            <option selected>Başlangıç</option>
+                            <option>Orta</option>
+                            <option>İleri</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Haftada kaç gün?</label>
+                        <select id="daysPerWeek" class="form-select">
+                            <option value="2">2 gün</option>
+                            <option value="3" selected>3 gün</option>
+                            <option value="4">4 gün</option>
+                            <option value="5">5 gün</option>
+                            <option value="6">6 gün</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Ekipman</label>
+                        <select id="equipment" class="form-select" multiple>
+                            <option selected>Vücut ağırlığı</option>
+                            <option>Dambıl</option>
+                            <option>Barbell</option>
+                            <option>Kablo makinesi</option>
+                            <option>Koşu bandı</option>
+                            <option>Elastik bant</option>
+                        </select>
+                        <div class="text-white-50 small mt-1">Ctrl/Cmd ile çoklu seçebilirsin.</div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Kısıt / Not (opsiyonel)</label>
+                        <textarea id="notes" class="form-control" rows="3"
+                                  placeholder="Örn: Dizimde ağrı var, zıplama istemiyorum."></textarea>
+                    </div>
+
+                    <div class="col-12 d-flex gap-2 flex-wrap">
+                        <button id="btnGenerate" type="submit" class="btn btn-primary">Öneri Oluştur</button>
+                        <button type="reset" class="btn btn-outline-light">Temizle</button>
+                        <a class="btn btn-secondary ms-auto" href="/Member/Dashboard">Panele Dön</a>
+                    </div>
+
+                    <div id="errBox" class="col-12 d-none">
+                        <div class="alert alert-danger mb-0"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="col-lg-6">
+        <div class="card bg-dark text-white border-secondary">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <h5 class="fw-semibold mb-0">Öneri Sonucu</h5>
+                    <button id="btnCopy" class="btn btn-outline-light btn-sm d-none" type="button">Kopyala</button>
+                </div>
+
+                <div id="loading" class="alert alert-info mt-3 d-none">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Öneri hazırlanıyor...
+                </div>
+
+                <div id="emptyState" class="alert alert-info mt-3">
+                    Formu doldurup <b>Öneri Oluştur</b> dediğinde burada dinamik sonuç göreceksin.
+                </div>
+
+                <div id="result" class="d-none mt-3">
+                    <div class="mb-3">
+                        <div class="text-white-50 small">Özet</div>
+                        <div id="summary" class="fw-semibold"></div>
+                        <div id="bmi" class="text-white-50 small mt-1"></div>
+                    </div>
+
+                    <div id="daysContainer" class="row g-3"></div>
+
+                    <hr class="border-secondary my-4">
+
+                    <div class="p-3 border border-secondary rounded">
+                        <div class="fw-semibold mb-2">🥗 Beslenme Notları</div>
+                        <ul id="nutrition" class="mb-0"></ul>
+                    </div>
+
+                    <div id="disclaimer" class="text-white-50 small mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+  const form = document.getElementById("aiForm");
+  const btn = document.getElementById("btnGenerate");
+  const loading = document.getElementById("loading");
+  const emptyState = document.getElementById("emptyState");
+  const resultBox = document.getElementById("result");
+  const errBox = document.getElementById("errBox");
+  const errText = errBox.querySelector(".alert");
+
+  const summaryEl = document.getElementById("summary");
+  const bmiEl = document.getElementById("bmi");
+  const daysContainer = document.getElementById("daysContainer");
+  const nutritionEl = document.getElementById("nutrition");
+  const disclaimerEl = document.getElementById("disclaimer");
+
+  const btnCopy = document.getElementById("btnCopy");
+
+  function getAntiForgeryToken() {
+    const tokenInput = form.querySelector('input[name="__RequestVerificationToken"]');
+    return tokenInput ? tokenInput.value : "";
+  }
+
+  function selectedValues(selectEl) {
+    return Array.from(selectEl.selectedOptions).map(o => o.value);
+  }
+
+  function showError(msg) {
+    errText.textContent = msg;
+    errBox.classList.remove("d-none");
+  }
+
+  function clearError() {
+    errBox.classList.add("d-none");
+    errText.textContent = "";
+  }
+
+  function setLoading(isLoading) {
+    loading.classList.toggle("d-none", !isLoading);
+    btn.disabled = isLoading;
+  }
+
+  function renderDays(days) {
+    daysContainer.innerHTML = "";
+    days.forEach(d => {
+      const col = document.createElement("div");
+      col.className = "col-12";
+
+      const card = document.createElement("div");
+      card.className = "p-3 border border-secondary rounded";
+
+      const title = document.createElement("div");
+      title.className = "fw-semibold mb-2";
+      title.textContent = "🏋️ " + d.title;
+
+      const ul = document.createElement("ul");
+      ul.className = "mb-0";
+      (d.items || []).forEach(it => {
+        const li = document.createElement("li");
+        li.textContent = it;
+        ul.appendChild(li);
+      });
+
+      card.appendChild(title);
+      card.appendChild(ul);
+      col.appendChild(card);
+      daysContainer.appendChild(col);
+    });
+  }
+
+  function renderNutrition(items) {
+    nutritionEl.innerHTML = "";
+    (items || []).forEach(x => {
+      const li = document.createElement("li");
+      li.textContent = x;
+      nutritionEl.appendChild(li);
+    });
+  }
+
+  function buildCopyText(data) {
+    let t = "";
+    t += "AI Öneri\n";
+    t += data.summary + "\n";
+    t += data.bmiText + "\n\n";
+    (data.workoutDays || []).forEach(d => {
+      t += d.title + "\n";
+      (d.items || []).forEach(i => t += " - " + i + "\n");
+      t += "\n";
+    });
+    t += "Beslenme Notları:\n";
+    (data.nutritionTips || []).forEach(i => t += " - " + i + "\n");
+    t += "\n" + (data.disclaimer || "");
+    return t;
+  }
+
+  btnCopy.addEventListener("click", async () => {
+    const txt = btnCopy.getAttribute("data-copy");
+    if (!txt) return;
+    await navigator.clipboard.writeText(txt);
+    btnCopy.textContent = "Kopyalandı ✓";
+    setTimeout(() => btnCopy.textContent = "Kopyala", 1200);
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearError();
+
+    const height = parseInt(document.getElementById("heightCm").value || "0", 10);
+    const weight = parseInt(document.getElementById("weightKg").value || "0", 10);
+    const goal = document.getElementById("goal").value;
+    const level = document.getElementById("level").value;
+    const daysPerWeek = parseInt(document.getElementById("daysPerWeek").value || "3", 10);
+    const equipment = selectedValues(document.getElementById("equipment"));
+    const notes = document.getElementById("notes").value;
+
+    if (!height || !weight || !goal) {
+      showError("Lütfen boy, kilo ve hedef alanlarını doldur.");
+      return;
+    }
+
+    const payload = {
+      heightCm: height,
+      weightKg: weight,
+      goal: goal,
+      level: level,
+      daysPerWeek: daysPerWeek,
+      equipment: equipment,
+      notes: notes
+    };
+
+    setLoading(true);
+    emptyState.classList.add("d-none");
+    resultBox.classList.add("d-none");
+    btnCopy.classList.add("d-none");
+
+    try {
+      const res = await fetch("/Member/AI/Recommend", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "RequestVerificationToken": getAntiForgeryToken()
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error("Sunucu hatası: " + txt);
+      }
+
+      const data = await res.json();
+
+      summaryEl.textContent = data.summary || "";
+      bmiEl.textContent = data.bmiText || "";
+      renderDays(data.workoutDays || []);
+      renderNutrition(data.nutritionTips || []);
+      disclaimerEl.textContent = data.disclaimer || "";
+
+      resultBox.classList.remove("d-none");
+
+      const copyText = buildCopyText(data);
+      btnCopy.setAttribute("data-copy", copyText);
+      btnCopy.classList.remove("d-none");
+    } catch (err) {
+      showError(err.message || "Bilinmeyen hata oluştu.");
+      emptyState.classList.remove("d-none");
+    } finally {
+      setLoading(false);
+    }
+  });
+})();
+</script>
+}

@@ -1,0 +1,97 @@
+@model EAGymMvcFrontend.Models.CreateAppointmentViewModel
+@{
+    ViewData["Title"] = "Randevu Al";
+    var trainers = ViewBag.Trainers as IEnumerable<EAGymMvcFrontend.Models.ApplicationUser>;
+}
+
+<h2 class="fw-bold mb-4">🗓️ Randevu Al</h2>
+
+<div class="card bg-dark text-white border-secondary">
+    <div class="card-body">
+        <form asp-area="" asp-controller="MemberAppointments" asp-action="Create" method="post" class="row g-3">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="col-md-6">
+                <label class="form-label">Hizmet</label>
+                <select class="form-select" asp-for="ServiceName" required>
+                    <option value="" selected disabled>Seçiniz</option>
+                    <option value="Fitness (PT)">Fitness (PT)</option>
+                    <option value="Fonksiyonel">Fonksiyonel</option>
+                    <option value="Yoga">Yoga</option>
+                    <option value="Pilates">Pilates</option>
+                </select>
+                <span class="text-danger small" asp-validation-for="ServiceName"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Antrenör</label>
+                <select class="form-select" asp-for="TrainerId" required>
+                    <option value="" selected disabled>Seçiniz</option>
+
+                    @if (trainers != null && trainers.Any())
+                    {
+                        foreach (var t in trainers)
+                        {
+                            <option value="@t.Id">@t.FullName (@t.Email)</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="" disabled>Şu an sistemde Trainer yok.</option>
+                    }
+                </select>
+                <span class="text-danger small" asp-validation-for="TrainerId"></span>
+
+                @if (trainers == null || !trainers.Any())
+                {
+                    <div class="text-warning small mt-2">
+                        Not: Trainer görünmüyorsa, veritabanında “Trainer” rolünde kullanıcı yoktur.
+                        /Account/Register üzerinden Trainer olarak 1 kullanıcı oluştur.
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Tarih / Saat</label>
+                <input type="datetime-local" class="form-control" asp-for="StartAt" required />
+                <span class="text-danger small" asp-validation-for="StartAt"></span>
+
+                <div class="text-white-50 small mt-1">
+                    Uygunluk kontrolü backend’de yapılır (çakışma uyarısı vb.).
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Süre</label>
+                <select class="form-select" asp-for="DurationMinutes">
+                    <option value="45">45 dk</option>
+                    <option value="60" selected>60 dk</option>
+                    <option value="75">75 dk</option>
+                    <option value="90">90 dk</option>
+                </select>
+                <span class="text-danger small" asp-validation-for="DurationMinutes"></span>
+            </div>
+
+            <!-- Not alanı şimdilik DB'ye yazılmıyor. İstersen modele ekleyip kaydederiz. -->
+            <div class="col-12">
+                <label class="form-label">Not (opsiyonel)</label>
+                <textarea class="form-control" rows="3" name="Note" placeholder="Örn: Bel/omuz ağırlıklı program istiyorum."></textarea>
+            </div>
+
+            <div class="col-12 d-flex gap-2 flex-wrap">
+                <button type="submit" class="btn btn-primary">Randevu Talebi Gönder</button>
+                <a class="btn btn-secondary" href="/Member/Appointments">Randevularıma Git</a>
+            </div>
+        </form>
+
+        <hr class="border-secondary my-4">
+
+        <div class="alert alert-info mb-0">
+            <b>Bilgi:</b> Randevu talebin “Bekleyen” durumuna düşer. Admin/Antrenör onayladıktan sonra “Onaylı” olur.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,76 @@
+@model IEnumerable<EAGymMvcFrontend.Models.Appointment>
+@{
+    ViewData["Title"] = "Gelen Randevular";
+    var lookup = ViewBag.MemberLookup as Dictionary<string, string>;
+}
+
+<h3 class="fw-bold mb-3">📩 Gelen Randevular</h3>
+
+@if (TempData["Toast"] != null)
+{
+    <div class="alert alert-info">@TempData["Toast"]</div>
+}
+
+<div class="d-flex gap-2 mb-3 flex-wrap">
+    <a class="btn btn-outline-light btn-sm" href="/Trainer/Appointments">Hepsi</a>
+    <a class="btn btn-outline-warning btn-sm" href="/Trainer/Appointments?status=Pending">Bekleyen</a>
+    <a class="btn btn-outline-success btn-sm" href="/Trainer/Appointments?status=Approved">Onaylı</a>
+    <a class="btn btn-outline-danger btn-sm" href="/Trainer/Appointments?status=Rejected">Reddedilen</a>
+</div>
+
+<div class="table-responsive">
+<table class="table table-dark table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Üye</th>
+            <th>Hizmet</th>
+            <th>Başlangıç</th>
+            <th>Süre</th>
+            <th>Durum</th>
+            <th class="text-end">İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        var memberText = (lookup != null && lookup.ContainsKey(a.MemberId)) ? lookup[a.MemberId] : a.MemberId;
+
+        <tr>
+            <td>@memberText</td>
+            <td>@a.ServiceName</td>
+            <td>@a.StartAt.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@a.DurationMinutes dk</td>
+            <td>
+                @if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Pending)
+                { <span class="badge bg-warning text-dark">Bekleyen</span> }
+                else if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Approved)
+                { <span class="badge bg-success">Onaylı</span> }
+                else if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Rejected)
+                { <span class="badge bg-danger">Reddedildi</span> }
+                else if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Cancelled)
+                { <span class="badge bg-secondary">İptal</span> }
+                else
+                { <span class="badge bg-light text-dark">@a.Status</span> }
+            </td>
+            <td class="text-end">
+                @if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Pending)
+                {
+                    <form class="d-inline" method="post" action="/Trainer/Appointments/Approve/@a.Id">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-success btn-sm">Onayla</button>
+                    </form>
+                    <form class="d-inline" method="post" action="/Trainer/Appointments/Reject/@a.Id">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-danger btn-sm">Reddet</button>
+                    </form>
+                }
+                else
+                {
+                    <span class="text-white-50 small">—</span>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

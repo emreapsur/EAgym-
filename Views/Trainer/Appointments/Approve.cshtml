@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Randevu Onayla";
+}
+
+<h2 class="fw-bold text-success mb-3">✅ Randevu Onayla</h2>
+
+<div class="alert alert-success">
+    <b>#101</b> numaralı randevuyu <b>ONAYLAMAK</b> istediğine emin misin?
+</div>
+
+<form>
+    <div class="mb-3">
+        <label class="form-label">Antrenör Notu (opsiyonel)</label>
+        <textarea class="form-control" rows="3" placeholder="Örn: Seans planı hazırlandı."></textarea>
+    </div>
+
+    <button type="button" class="btn btn-success">Evet, Onayla</button>
+    <a class="btn btn-secondary" href="/Trainer/Appointments">Vazgeç</a>
+</form>

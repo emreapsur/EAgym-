@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Antrenör Ekle";
+}
+
+<h2 class="fw-bold mb-4">➕ Yeni Antrenör Ekle</h2>
+
+<form>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Ad Soyad</label>
+            <input class="form-control" placeholder="Örn: Ahmet Kaya" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Uzmanlık Alanı</label>
+            <input class="form-control" placeholder="Örn: Kas geliştirme, Kilo verme" required>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Verebildiği Hizmet Türleri</label>
+            <select class="form-select" multiple>
+                <option selected>Fitness</option>
+                <option>Yoga</option>
+                <option>Pilates</option>
+                <option>Fonksiyonel</option>
+                <option>CrossFit</option>
+            </select>
+            <div class="text-white-50 small mt-1">Ctrl/Cmd ile çoklu seçim yapabilirsin. (DB bağlanınca çoktan-çoğa olacak)</div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Çalışma Günü</label>
+            <select class="form-select">
+                <option>Pazartesi</option><option>Salı</option><option>Çarşamba</option>
+                <option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Başlangıç</label>
+            <input type="time" class="form-control" value="18:00">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Bitiş</label>
+            <input type="time" class="form-control" value="22:00">
+        </div>
+
+        <div class="col-12">
+            <button type="button" class="btn btn-success">Kaydet</button>
+            <a class="btn btn-secondary" href="/Admin/Trainers">İptal</a>
+        </div>
+    </div>
+</form>

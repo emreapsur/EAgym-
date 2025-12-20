@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h2 class="fw-bold mb-4">🔎 Randevu Detayı</h2>
+
+<div class="card bg-dark text-white border-secondary">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="text-white-50 small">Randevu No</div>
+                <div class="fw-semibold">#101</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-white-50 small">Tarih / Saat</div>
+                <div class="fw-semibold">2025-12-20 19:00</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-white-50 small">Durum</div>
+                <span class="badge bg-warning text-dark">Bekleyen</span>
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-white-50 small">Üye</div>
+                <div class="fw-semibold">Cihangir İnçaz</div>
+            </div>
+            <div class="col-md-6">
+                <div class="text-white-50 small">Hizmet</div>
+                <div class="fw-semibold">Fitness (PT) — 60 dk</div>
+            </div>
+
+            <div class="col-12">
+                <div class="text-white-50 small">Üye Notu</div>
+                <div class="fw-semibold">Bel/omuz ağırlıklı program istiyorum.</div>
+            </div>
+
+            <div class="col-12">
+                <div class="text-white-50 small">Antrenör Notu (opsiyonel)</div>
+                <textarea class="form-control" rows="3" placeholder="Örn: 10 dk ısınma + 3 set press..."></textarea>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-success" href="/Trainer/Appointments/Approve/101">Onayla</a>
+            <a class="btn btn-danger" href="/Trainer/Appointments/Reject/101">Reddet</a>
+            <a class="btn btn-secondary" href="/Trainer/Appointments">Geri</a>
+        </div>
+    </div>
+</div>

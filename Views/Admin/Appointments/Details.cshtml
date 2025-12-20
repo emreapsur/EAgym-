@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h2 class="fw-bold mb-4">🔎 Randevu Detayı</h2>
+
+<div class="card bg-dark text-white border-secondary">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="text-white-50 small">Randevu No</div>
+                <div class="fw-semibold">#101</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-white-50 small">Tarih / Saat</div>
+                <div class="fw-semibold">2025-12-20 19:00</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-white-50 small">Durum</div>
+                <span class="badge bg-warning text-dark">Bekleyen</span>
+            </div>
+
+            <div class="col-md-6">
+                <div class="text-white-50 small">Üye</div>
+                <div class="fw-semibold">Cihangir İnçaz</div>
+            </div>
+            <div class="col-md-6">
+                <div class="text-white-50 small">Antrenör</div>
+                <div class="fw-semibold">Ahmet Kaya</div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-white-50 small">Hizmet</div>
+                <div class="fw-semibold">Fitness (PT)</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-white-50 small">Süre</div>
+                <div class="fw-semibold">60 dk</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-white-50 small">Ücret</div>
+                <div class="fw-semibold">450 ₺</div>
+            </div>
+
+            <div class="col-12">
+                <div class="text-white-50 small">Not</div>
+                <div class="fw-semibold">Üye: “Bel/omuz programı istiyorum.”</div>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-success" href="/Admin/Appointments/Approve/101">Onayla</a>
+            <a class="btn btn-danger" href="/Admin/Appointments/Reject/101">Reddet</a>
+            <a class="btn btn-secondary" href="/Admin/Appointments">Geri</a>
+        </div>
+    </div>
+</div>

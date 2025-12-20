@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Hizmet Yönetimi";
+}
+
+<h2 class="fw-bold mb-4">🏋️ Hizmet Yönetimi</h2>
+
+<a class="btn btn-primary mb-3" href="/Admin/Services/Create">+ Yeni Hizmet Ekle</a>
+
+<table class="table table-dark table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Hizmet</th>
+            <th>Süre (dk)</th>
+            <th>Ücret (₺)</th>
+            <th class="text-end">İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Fitness</td>
+            <td>60</td>
+            <td>250</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-warning" href="/Admin/Services/Edit/1">Düzenle</a>
+                <a class="btn btn-sm btn-danger" href="/Admin/Services/Delete/1">Sil</a>
+            </td>
+        </tr>
+        <tr>
+            <td>Yoga</td>
+            <td>50</td>
+            <td>220</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-warning" href="/Admin/Services/Edit/2">Düzenle</a>
+                <a class="btn btn-sm btn-danger" href="/Admin/Services/Delete/2">Sil</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="text-white-50 small">Not: Bu ekran frontend demo. Sonra EF Core / API ile bağlanacak.</div>

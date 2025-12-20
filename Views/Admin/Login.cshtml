@@ -1,0 +1,38 @@
+@model AdminLoginViewModel
+@{
+  ViewData["Title"] = "Admin Giriş";
+}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-6">
+    <div class="glass p-4 p-lg-5">
+      <h3 class="fw-bold mb-2">Admin Panel Girişi</h3>
+      <div class="alert alert-warning">
+        <b>Demo Admin</b><br/>
+        ogrencinumarasi@sakarya.edu.tr<br/>
+        Şifre: <b>sau</b>
+      </div>
+
+      <form asp-action="Login" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+          <label class="form-label">E-posta</label>
+          <input class="form-control" asp-for="Email" />
+          <span class="text-danger small" asp-validation-for="Email"></span>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Şifre</label>
+          <input class="form-control" asp-for="Password" type="password" />
+          <span class="text-danger small" asp-validation-for="Password"></span>
+        </div>
+
+        <button class="btn btn-primary w-100 py-2">Admin Giriş</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+@section Scripts{
+  <partial name="_ValidationScriptsPartial" />
+}

@@ -1,22 +1,75 @@
-html {
-  font-size: 14px;
+:root{
+  --bg1:#05070c;
+  --bg2:#070b14;
+  --a1:#0d6efd;
+  --a2:#00d4ff;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 15% 15%, rgba(13,110,253,.22) 0%, transparent 60%),
+    radial-gradient(900px 500px at 85% 25%, rgba(0,212,255,.14) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  color:#fff;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.topbar{
+  background: rgba(5,7,12,.55);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.brand-pill{
+  display:inline-flex; align-items:center; gap:.55rem;
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  padding:.45rem .75rem;
+  border-radius:999px;
+  font-weight:700;
 }
 
-body {
-  margin-bottom: 60px;
+.dot{
+  width:10px;height:10px;border-radius:99px;
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+  box-shadow: 0 0 18px rgba(0,212,255,.45);
 }
+
+.glass{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.10);
+  border-radius: 18px;
+  box-shadow: 0 25px 80px rgba(0,0,0,.55);
+  backdrop-filter: blur(10px);
+}
+
+.cardx{
+  background: rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius: 16px;
+}
+
+.form-control, .form-select{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.14);
+  color:#fff;
+  border-radius: 14px;
+}
+
+.form-control:focus, .form-select:focus{
+  background: rgba(255,255,255,.08);
+  color:#fff;
+  border-color: rgba(0,212,255,.45);
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+}
+
+.btn-primary{
+  border:0;
+  background: linear-gradient(90deg, rgba(13,110,253,1), rgba(0,212,255,.85));
+  color:#071021;
+  font-weight:800;
+  border-radius: 14px;
+}
+
+a{ color: rgba(0,212,255,.9); }
+a:hover{ color: rgba(0,212,255,1); }

@@ -1,0 +1,67 @@
+@model EAGymMvcFrontend.Models.LoginViewModel
+
+@{
+  ViewData["Title"] = "Giriş";
+}
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-9">
+    <div class="glass overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-5 p-4 p-lg-5" style="background:rgba(0,0,0,.18); border-right:1px solid rgba(255,255,255,.10);">
+          <div class="brand-pill"><span class="dot"></span> EAGYM LOGIN</div>
+          <h3 class="fw-bold mt-3 mb-2">Üye / Antrenör</h3>
+          <p class="text-white-50 mb-3">Rol seçip giriş yap.</p>
+          <div class="text-white-50 small">
+            Admin girişi ayrı: <a asp-controller="Admin" asp-action="Login">Admin Login</a>
+          </div>
+        </div>
+
+        <div class="col-md-7 p-4 p-lg-5">
+          <form asp-controller="Account" asp-action="Login" method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+              <label class="form-label">Rol</label>
+              <select class="form-select" asp-for="Role">
+                <option value="0">Üye</option>
+                <option value="1">Antrenör</option>
+              </select>
+              <span class="text-danger small" asp-validation-for="Role"></span>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">E-posta</label>
+              <input class="form-control" asp-for="Email" />
+              <span class="text-danger small" asp-validation-for="Email"></span>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">Şifre</label>
+              <input class="form-control" asp-for="Password" type="password" />
+              <span class="text-danger small" asp-validation-for="Password"></span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center my-3">
+              <div class="form-check">
+                <input class="form-check-input" asp-for="RememberMe" />
+                <label class="form-check-label" asp-for="RememberMe">Beni hatırla</label>
+              </div>
+              <a class="small" asp-controller="Account" asp-action="ForgotPassword">Şifremi unuttum</a>
+            </div>
+
+            <button class="btn btn-primary w-100 py-2" type="submit">Giriş Yap</button>
+
+            <div class="text-center mt-3 text-white-50 small">
+              Üye değil misin? <a asp-controller="Account" asp-action="Register">Üye Ol</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts{
+  <partial name="_ValidationScriptsPartial" />
+}
