@@ -1,3 +1,5 @@
+@model EAGymMvcFrontend.Models.TrainerAvailabilityIndexViewModel
+
 @{
     ViewData["Title"] = "Müsaitlik Yönetimi";
 }
@@ -10,38 +12,56 @@
             <div class="card-body">
                 <h5 class="fw-semibold mb-3">Yeni Müsaitlik Ekle</h5>
 
-                <form class="row g-3">
+                @* Hata mesajları *@
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@err.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form class="row g-3" method="post" action="/Trainer/Availability/Create">
+                    @Html.AntiForgeryToken()
+
                     <div class="col-md-6">
                         <label class="form-label">Gün</label>
-                        <select class="form-select">
-                            <option>Pazartesi</option><option>Salı</option><option>Çarşamba</option>
-                            <option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option>
+                        <select class="form-select" asp-for="Create.DayOfWeek">
+                            <option value="1">Pazartesi</option>
+                            <option value="2">Salı</option>
+                            <option value="3">Çarşamba</option>
+                            <option value="4">Perşembe</option>
+                            <option value="5">Cuma</option>
+                            <option value="6">Cumartesi</option>
+                            <option value="0">Pazar</option>
                         </select>
                     </div>
 
                     <div class="col-md-3">
                         <label class="form-label">Başlangıç</label>
-                        <input type="time" class="form-control" value="18:00">
+                        <input type="time" class="form-control" asp-for="Create.StartTime" value="18:00" />
                     </div>
 
                     <div class="col-md-3">
                         <label class="form-label">Bitiş</label>
-                        <input type="time" class="form-control" value="22:00">
+                        <input type="time" class="form-control" asp-for="Create.EndTime" value="22:00" />
                     </div>
 
                     <div class="col-12">
                         <label class="form-label">Not (opsiyonel)</label>
-                        <input class="form-control" placeholder="Örn: Sadece PT seansı">
+                        <input class="form-control" asp-for="Create.Note" placeholder="Örn: Sadece PT seansı" />
                     </div>
 
                     <div class="col-12 d-flex gap-2">
-                        <button type="button" class="btn btn-primary">Ekle</button>
+                        <button type="submit" class="btn btn-primary">Ekle</button>
                         <a class="btn btn-secondary" href="/Trainer/Appointments">Geri</a>
                     </div>
                 </form>
 
                 <div class="text-white-50 small mt-3">
-                    Not: Çakışma kontrolü ve kayıt işlemi backend ile yapılacak.
+                    Not: Çakışma kontrolü ve kayıt işlemi backend ile yapılıyor.
                 </div>
             </div>
         </div>
@@ -53,32 +73,52 @@
                 <h5 class="fw-semibold mb-3">Mevcut Müsaitlikler</h5>
 
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="fw-semibold">Pazartesi</div>
-                            <div class="text-white-50 small">18:00 – 22:00 • PT</div>
-                        </div>
-                        <button class="btn btn-sm btn-outline-danger" type="button">Sil</button>
-                    </li>
+                    @if (Model.Items == null || !Model.Items.Any())
+                    {
+                        <li class="list-group-item bg-dark text-white border-secondary">
+                            Henüz müsaitlik eklenmedi.
+                        </li>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.Items)
+                        {
+                            <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-semibold">@TurkishDay(item.DayOfWeek)</div>
+                                    <div class="text-white-50 small">
+                                        @item.StartTime.ToString(@"hh\:mm") – @item.EndTime.ToString(@"hh\:mm")
+                                        @if (!string.IsNullOrWhiteSpace(item.Note))
+                                        {
+                                            <span> • @item.Note</span>
+                                        }
+                                    </div>
+                                </div>
 
-                    <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="fw-semibold">Çarşamba</div>
-                            <div class="text-white-50 small">18:00 – 21:00</div>
-                        </div>
-                        <button class="btn btn-sm btn-outline-danger" type="button">Sil</button>
-                    </li>
-
-                    <li class="list-group-item bg-dark text-white border-secondary d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="fw-semibold">Cuma</div>
-                            <div class="text-white-50 small">19:00 – 22:00</div>
-                        </div>
-                        <button class="btn btn-sm btn-outline-danger" type="button">Sil</button>
-                    </li>
+                                <form method="post" action="/Trainer/Availability/Delete/@item.Id" class="m-0">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Sil</button>
+                                </form>
+                            </li>
+                        }
+                    }
                 </ul>
 
             </div>
         </div>
     </div>
 </div>
+
+@functions {
+    private string TurkishDay(DayOfWeek d) => d switch
+    {
+        DayOfWeek.Monday => "Pazartesi",
+        DayOfWeek.Tuesday => "Salı",
+        DayOfWeek.Wednesday => "Çarşamba",
+        DayOfWeek.Thursday => "Perşembe",
+        DayOfWeek.Friday => "Cuma",
+        DayOfWeek.Saturday => "Cumartesi",
+        DayOfWeek.Sunday => "Pazar",
+        _ => d.ToString()
+    };
+}

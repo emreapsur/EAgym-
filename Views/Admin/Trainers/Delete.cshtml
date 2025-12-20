@@ -1,3 +1,5 @@
+@model EAGymMvcFrontend.Models.ApplicationUser
+
 @{
     ViewData["Title"] = "Antrenör Sil";
 }
@@ -5,11 +7,14 @@
 <h2 class="fw-bold text-danger mb-3">⚠️ Antrenör Sil</h2>
 
 <div class="alert alert-danger">
-    <b>Ahmet Kaya</b> adlı antrenörü silmek istediğine emin misin?
-    <div class="small mt-1">Bu işlem geri alınamaz (demo ekran).</div>
+    <b>@(Model.FullName ?? Model.Email)</b> antrenörünü silmek istediğine emin misin?
 </div>
 
-<form>
-    <button type="button" class="btn btn-danger">Evet, Sil</button>
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<form action="/Admin/Trainers/Delete/@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
     <a class="btn btn-secondary" href="/Admin/Trainers">Vazgeç</a>
 </form>
