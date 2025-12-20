@@ -1,3 +1,5 @@
+@model IEnumerable<EAGymMvcFrontend.Models.Appointment>
+
 @{
     ViewData["Title"] = "Randevu Yönetimi";
 }
@@ -6,6 +8,7 @@
 
 <div class="card bg-dark text-white border-secondary mb-3">
     <div class="card-body">
+        @* Şimdilik demo filtre UI - istersen sonra gerçekten filtreye bağlarız *@
         <form class="row g-3">
             <div class="col-md-3">
                 <label class="form-label">Durum</label>
@@ -41,65 +44,79 @@
     </div>
 </div>
 
-<div class="table-responsive">
-    <table class="table table-dark table-hover align-middle">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Tarih / Saat</th>
-                <th>Üye</th>
-                <th>Antrenör</th>
-                <th>Hizmet</th>
-                <th>Süre</th>
-                <th>Ücret</th>
-                <th>Durum</th>
-                <th class="text-end">İşlem</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>101</td>
-                <td>2025-12-20 19:00</td>
-                <td>Cihangir İnçaz</td>
-                <td>Ahmet Kaya</td>
-                <td>Fitness (PT)</td>
-                <td>60 dk</td>
-                <td>450 ₺</td>
-                <td><span class="badge bg-warning text-dark">Bekleyen</span></td>
-                <td class="text-end">
-                    <a class="btn btn-sm btn-info" href="/Admin/Appointments/Details/101">Detay</a>
-                    <a class="btn btn-sm btn-success" href="/Admin/Appointments/Approve/101">Onayla</a>
-                    <a class="btn btn-sm btn-danger" href="/Admin/Appointments/Reject/101">Reddet</a>
-                </td>
-            </tr>
-            <tr>
-                <td>102</td>
-                <td>2025-12-18 18:30</td>
-                <td>Ayşe Yılmaz</td>
-                <td>Zeynep A.</td>
-                <td>Pilates</td>
-                <td>50 dk</td>
-                <td>320 ₺</td>
-                <td><span class="badge bg-success">Onaylı</span></td>
-                <td class="text-end">
-                    <a class="btn btn-sm btn-info" href="/Admin/Appointments/Details/102">Detay</a>
-                </td>
-            </tr>
-            <tr>
-                <td>103</td>
-                <td>2025-12-17 20:00</td>
-                <td>Mehmet Demir</td>
-                <td>Mert S.</td>
-                <td>Fonksiyonel</td>
-                <td>45 dk</td>
-                <td>280 ₺</td>
-                <td><span class="badge bg-danger">Reddedildi</span></td>
-                <td class="text-end">
-                    <a class="btn btn-sm btn-info" href="/Admin/Appointments/Details/103">Detay</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning">
+        Henüz randevu yok.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tarih / Saat</th>
+                    <th>Üye</th>
+                    <th>Antrenör</th>
+                    <th>Hizmet</th>
+                    <th>Süre</th>
+                    <th>Ücret</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.Id</td>
+                        <td>@a.StartAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@a.MemberId</td>
+                        <td>@a.TrainerId</td>
+                        <td>@a.ServiceName</td>
+                        <td>@a.DurationMinutes dk</td>
+                        <td>@a.Price.ToString("0.##") ₺</td>
+                        <td>
+                            @if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Pending)
+                            {
+                                <span class="badge bg-warning text-dark">Bekleyen</span>
+                            }
+                            else if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Approved)
+                            {
+                                <span class="badge bg-success">Onaylı</span>
+                            }
+                            else if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Rejected)
+                            {
+                                <span class="badge bg-danger">Reddedildi</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@a.Status</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-info" href="/Admin/Appointments/Details/@a.Id">Detay</a>
 
-<div class="text-white-50 small">Not: Bu ekran sadece frontend demodur. Sonra API/EF Core ile doldurulacak.</div>
+                            @* Sadece bekleyen randevuda Onayla/Reddet göster *@
+                            @if (a.Status == EAGymMvcFrontend.Models.AppointmentStatus.Pending)
+                            {
+                                <form asp-controller="AdminAppointments"
+                                      asp-action="ApproveConfirmed"
+                                      asp-route-id="@a.Id"
+                                      method="post"
+                                      style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                                </form>
+
+                                <a class="btn btn-sm btn-danger" href="/Admin/Appointments/Reject/@a.Id">Reddet</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
