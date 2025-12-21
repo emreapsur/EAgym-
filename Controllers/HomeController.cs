@@ -16,7 +16,16 @@ public class HomeController : Controller
 
     public IActionResult Index() => View();
 
-    public IActionResult Services() => View();
+    public async Task<IActionResult> Services()
+    {
+        var services = await _db.Services
+            .AsNoTracking()
+            .OrderBy(s => s.Name)
+            .ToListAsync();
+
+        return View(services);
+    }
+
 
     // /Home/Trainers -> sadece gerçek Trainer rolündeki kullanıcılar
     [HttpGet]
